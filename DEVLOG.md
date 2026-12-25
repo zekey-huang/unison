@@ -58,7 +58,7 @@ But this means that our laptop won't work so I'll use 0.0.0.0 which is the wildc
 
 So apparently we need to use http://<your LAN IP>:3000 on our phone. 0.0.0.0:3000 works on laptop because thats the same computer. My house wifi is actually down right now, so I will need to try the hotspot. Now I think the hotspot is requiring me to use IPv6 so I need that version of 0.0.0.0 which is :: 
 
-And for the url to use in my phone: http://[2607:fb91:261f:4122:1814:62f:f116:5596]:3000
+And for the url to use in my phone: http://[your IPv6]:3000
 
 I now have a server that handled requests from my laptop the host and a separate phone. 
 
@@ -92,3 +92,9 @@ Another thing to note is that http.createServer() builds a server but server.lis
 I now need to make each individual client numbered or identifiable. I wonder what can identify a device or client. We can give each client an ID and then store a map of id to the client. We use JSON.stringify to turn a JS value into a string of text in JSON format. We match it with JSON.parse()
 
 Today, we implemented websocket client and server and got it working not only in command line but on our html file and on our phone. The move is now to define different messages that we can send, and implement those messages. Then we want to time those messages and then use something to get a general sense of overall how much time it will take for these messages to send. Once we see these times, then we can make decisions. These times, depending on whether or not they variate, or are short enough can tell us if we need to use tricks to get a clock syncing and will influence our design for sync. 
+
+
+
+## 2026-12-24 Continuation of Websocket Dev
+
+```ipconfig getifaddr en0``` 
