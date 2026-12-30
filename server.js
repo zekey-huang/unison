@@ -10,7 +10,37 @@ const html = fs.readFileSync('./index.html');
 const clients = new Map();
 let nextId = 1;
 
+const song_requests = [];
+
 const server = http.createServer((req, res) => {
+    if (req.method === 'POST' && req.url === '/requests') {
+        let raw = '';
+        req.setEncoding('utf8');
+        req.on('data', (chunk) => { raw += chunk; });
+        req.on('end', () => {
+            let body;
+            try {
+                body = JSON.parse(raw);
+            } catch {
+                res.statusCode = 400;
+                res.end('Invalid JSON\n');
+                return;
+            }
+            console.log('Received request:', body);
+
+            // TODO 1: validate the fields (text, client_id, room_id, request_id)
+
+            // TODO 2: check if request_id was already seen
+
+            // TODO 3: add a server timestamp and save the request to song_requests
+
+            // TODO 4: return the right reply (replace this placeholder)
+            res.statusCode = 501;
+            res.end('Not implemented yet\n');
+        });
+        return;
+    }
+
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/html');
     res.end(html);

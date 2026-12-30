@@ -98,3 +98,16 @@ Today, we implemented websocket client and server and got it working not only in
 ## 2026-12-24 Continuation of Websocket Dev
 
 ```ipconfig getifaddr en0``` 
+
+
+## 2026-12-30 Pivot to DJ Live Suggestions Application
+
+After some conversation with a fellow dj, I am inspired to first tackle a problem that DJs could actually use and give feedback to me on. Reading the room is a skill that DJs need to learn, yet is not a precise exercise. Intuition is a large part of reading a room, and junior DJs often struggle with this. A suggestion engine from live attendees can help with feedback and also make sets go smoothly. I think that this will be a fun project that I can work on and also give to my friend to test out. In addition, I see a major use case in small house parties where one might be able to dj casually with help. 
+
+Starting with what this looks like, a DJ gets suggestions from guests, and the crowd requests are displayed to the DJ. Suggestions as well as real requests pop up and the suggestions are updated live by AI and refreshed upon a transition to the next song. A model will rank and sort songs into an order that flows naturally taking into consideration factors such as bpm, mixability, and vibe. Some of these factors will be adjusted with a score in order to quantify their scale. 
+
+Starting with one phone request to the server. The JSON contract will be for a user sending a suggestion to the server. 
+I propose 4 fields: text, client_id, room_id, request_id. 
+I originally thought to include timestamps, but they should not be a part of the JSON body, as phone clocks can be wrong and on the client side, someone could fake the time to jump ahead in the queue. So I will just attach the timestamp serverside. I also will store ids as text rather than integers as we can never do math on them and avoid rounding or truncating errors on long numbers. 
+
+Today I worked on POST /requests where the server takes in a request, checks it, stores it in memory, and replies, as well as GET /requests where the server returns the stored requests for a given room. 
